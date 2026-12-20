@@ -2,11 +2,13 @@
 
 ### For the Future is Open Source : For a Munition-Free Future
 
+<img width="1734" height="498" alt="OpenADS-Prop Logo" src="https://github.com/user-attachments/assets/47804eb5-36e8-4faf-94ed-58ff58736420" />
 
 
 The official GitHub repository of OpenADS (Autonomous Demining System)
 
-OpenADS aims to provide an accessible, safe, and cost-effective platform for mine clearance and development of demining technologies
+OpenADS aims to provide an accessible, safe, and cost-effective platform for both: <br/>
+**Landmine & UXO clearance** and **the development of demining technologies**
 
 <br/>
 
@@ -66,7 +68,7 @@ For the Future is Open Source: For a Munition-Free Future (Maybe talk about this
 
 ## 2. System Overview
 A simple system overview from a user perspective (e.g. You set an area with QGC, UAV begins, companion computer scans and interupts when necessary (triggering destruction system), UAV continues, etc)
-Refer to dev system details for more info
+Refer to dev system details for more info. Also the X D's of Demining: Drive, Detection, Demine(Disarm/Disable or Destroy), Distribute(Develop & Deploy)
 <br/><br/>
 
 ## 3. Operation Overview
@@ -100,7 +102,7 @@ A simple map showing where people can get what they need (references other repos
 >Many elements of OpenADS are extremely hazardous and can threaten life, limb, and property. 
 >
 >These risks and elements include but are not limited to:
-><br/>UAV/Drone risks (e.g. serious injuries from propellers; fires and burns from batteries and electronics), <br/>the deadly nature of the problem OpenADS addresses (i.e., landmines), and the munitions used to dispose of them. 
+><br/>UAV/Drone risks (e.g. serious injuries from propellers; fires and burns from batteries and electronics), <br/>the potentially lethal nature of the problem OpenADS addresses (i.e., landmines), and the munitions used to dispose of them. 
 >
 >**Avoid Destruction, Injury, and/or Death: Read the OpenADS Safety Manual and Always Exercise Great Caution**
 
@@ -275,7 +277,7 @@ Note: This will boil down to: The R&Cs that must be adhered to in order to be en
 
 
 ## 5. Advanced Hardware Downloads: (Change to resources?)
-All CAD files
+All CAD files (Just provide link to them in repo)
 
 <br/><br/>
 
