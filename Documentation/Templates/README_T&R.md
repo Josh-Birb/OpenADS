@@ -6,7 +6,7 @@ README Exceptions ("Do I need a README?"), Keywords ("What are the Keywords?"), 
 
 ## BLANK TEMPLATE
 
-DirPath: [Relative Directory] * <br/>
+DirPath: [Relative Directory]: * <br/>
 Project: [Project Name] at [Project URL/Repo] <br/>
 Author: [Author_1 git username] (Author_1 real name) at [Author_1 contact details] **     <Git username of publishing author is required> This can be duplicated for Author_X> <br/>
 
@@ -22,7 +22,7 @@ InfoLink: [Brief description of URL/Path] at: [URL/Path to info] <br/>
 
 <br/>
 
-Acknowledgement: [Acknowledgements of other people/grouos/organisations relating to the DirPath or its contents]** <Required if there are any acknowledgements which should be made> <br/>
+Acknowledgements: [Acknowledgements of other people/grouos/organisations relating to the DirPath or its contents]** <Required if there are any acknowledgements which should be made> <br/>
 
 Status: [Scaffold || Draft/Incomplete || Prototype || Stable || Other] **   <br/> < Other requires a comment. This will likely be made required soon >** <br/>
 
@@ -40,14 +40,14 @@ Scope: [Ends || Exception: (Directory here if applicable) (+Children || +Here)] 
 
 ## TEMPLATE WITH EXAMPLES
 
-DirPath: OpenADS/Documentation:* <br/>
+DirPath: OpenADS/Documentation: * <br/>
 Project: OpenADS at https://github.com/Josh-Birb/OpenADS.git <br/>
 Author: Josh-Birb (Joshua Pidgeon) at joshua.pidgeon09@gmail.com ** <br/>
 Author: Author2gitusername (Author2name) at author2contact
 
 <br/>
 
-ThisDir: Contains templates for OpenADS README documentation files* <br/>
+ThisDir: Contains templates for OpenADS README documentation files * <br/>
 Examples: Include templates for README.txt and README.md files <br/>
 Specify: [README.md] has a blank template, a template with examples, and quick references for README exceptions and keywords so that developers using markdown format READMEs have a quicker way to document their packages <br/>
 
@@ -61,7 +61,7 @@ InfoLink: More information about keywords, and examples of their use, can be fou
 
 <br/>
 
-Acknowledgement: Thank you to my brother Jake, who's proofread some of these files and has been a great sounding board ** <br/>
+Acknowledgements: Thank you to my brother Jake, who's proofread some of these files and has been a great sounding board ** <br/>
 
 Status: Prototype <See other sub-keywords in the Keywords quick reference or OpenADS/Documentation/Understanding_READMEs.md> ** <br/>
   
@@ -93,7 +93,7 @@ Scope: <N/A here, see quick reference or OpenADS/Documentation/Understanding_REA
 
 ## KEYWORDS QUICK REFERENCE 
 
-DirPath: [Directory] MUST HAVE a relative path to the directory that contains the README 		<e.g. DirPath: OpenADS/Documentation/> <br/><br/>
+DirPath: [Directory]: MUST HAVE a relative path to the directory that contains the README 		<e.g. DirPath: OpenADS/Documentation/> <br/><br/>
 
 Project: [Project Name] at [Project Links] 			<e.g. Project: OpenADS at https://github.com/Josh-Birb/OpenADS.git and [optional other links]...> <br/><br/>
 
@@ -109,7 +109,7 @@ Author: [Git Username (at least the author interacting with the repository) {Nam
 
 [Index]InfoLink: [Link OR Path] Provides a link or path to documentation for further reading to understand the ThisDir purpose <br/><br/>
 
-[Index]Acknowledgement: Provides appropriate acknowledgement to another person, group, or organisation if they have assisted in the creation of, or their work has been used in, DirPath [Link to original work if available] <br/><br/>
+[Index]Acknowledgements: Provides appropriate Acknowledgements to another person, group, or organisation if they have assisted in the creation of, or their work has been used in, DirPath [Link to original work if available] <br/><br/>
 
 [Index]Status: [Sub-Keyword]: Provides information describing the completeness of the directory. Sub-Keywords are:
 
@@ -143,7 +143,7 @@ Scope: [Sub-Keyword] <directories go here if applicable> [Flags]: Provides infor
 
 ### CONDITIONALLY/PARTIALLY REQUIRED KEYWORDS:
       1. Author: the Git username and contact info of the publishing author must be included; aside from this, all authors must be given individual control over what of their personal information, if any, they'd like to put in this field.
-      2. Acknowledgement: must be included with appropriate information whenever a person, group, or organisation has had their work used in, or has assisted in, any part of the creation of the directory, but not to the extent which would make them an author. Unless that person, group, or organisation has asked not to be listed here.
+      2. Acknowledgements: must be included with appropriate information whenever a person, group, or organisation has had their work used in, or has assisted in, any part of the creation of the directory, but not to the extent which would make them an author. Unless that person, group, or organisation has asked not to be listed here.
       3. Status: this will likely be made required in the future; it's best practice to include this field.
       4. Scope: this field is required only if DirPath has contents outside the scope of your work (i.e. contents that you didn't create) AND the contents one directory beyond the scope of your work do not have their own READMEs; otherwise don't use this
                                                                                                                                          
