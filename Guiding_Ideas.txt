@@ -1,0 +1,3 @@
+This repo:
+    - Once downloaded, should allow someone to conduct all OpenADS processes (from a linux system, simulating the flight computer). Therfore firmware like ros must be included in full
+        ^ This idea can be changed later, but its easier to build everything inside the repo (via linux) and remove later than to find all the dependancies and reordering everything at a later date.
