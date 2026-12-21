@@ -1,3 +1,12 @@
+----------------------------------------------------------------------------README.TXT TEMPLATES & QUICK REFERENCES----------------------------------------------------------------------------
+Templates for README.txt files; see the copy templates directly from this file.
+
+Scroll down for the following Quick References:
+    1. README Exceptions ("Do I need a README?")
+    2. Keywords ("What are the Keywords?")
+    3. Required Keywords ("Which Keywords are required?")
+
+
 ----------------------------------------------------------------------------BLANK TEMPLATE----------------------------------------------------------------------------
 
 DirPath: [Relative Directory] *
