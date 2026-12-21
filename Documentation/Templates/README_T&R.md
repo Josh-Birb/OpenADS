@@ -40,7 +40,7 @@ Scope: [Ends || Exception: (Directory here if applicable) (+Children || +Here)] 
 
 ## TEMPLATE WITH EXAMPLES
 
-DirPath: OpenADS/Documentation: * <br/>
+DirPath: OpenADS/Documentation/Templates_&_QuickReferences: * <br/>
 Project: OpenADS at https://github.com/Josh-Birb/OpenADS.git <br/>
 Author: Josh-Birb (Joshua Pidgeon) at joshua.pidgeon09@gmail.com ** <br/>
 Author: Author2gitusername (Author2name) at author2contact
