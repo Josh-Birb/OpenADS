@@ -76,7 +76,25 @@ The README keywords are:
             Exceptions: Provides exceptions to Scope:End. Flags are:
                 +Here: Declares that the file/folder at the exception directory listed above, but not its children, is within the scope of OpenADS documentation <i.e. the listed directory/folder has OpenADS Documentation READMEs>
                 +Children: Declares that the file/folder at the exception directory listed above, and its children, are within the scope of OpenADS documentation <i.e. the listed directory/folder and its children have OpenADS Documentation READMEs>
+    
+	
+	
+	<* Indicates Required Keywords; ** Indicates Conditionally/Partially Required Keywords; See 'README REQUIRED KEYWORDS' Below>
 ```
+
+## README REQUIRED KEYWORDS
+```
+REQUIRED KEYWORDS:
+      1. DirPath
+      2. ThisDir
+
+CONDITIONALLY/PARTIALLY REQUIRED KEYWORDS:
+      1. Author: the Git username and contact info of the publishing author must be included; aside from this, all authors must be given individual control over what of their personal information, if any, they'd like to put in this field.
+      2. Acknowledgement: must be included with appropriate information whenever a person, group, or organisation has had their work used in, or has assisted in, any part of the creation of the directory, but not to the extent that would make them an author. Unless that person, group, or organisation has asked not to be listed here.
+      3. Status: this will likely be made required in the future; it's best practice to include this field.
+      4. Scope: this field is required only if DirPath has contents outside the scope of your work (i.e. contents that you didn't create) AND the contents one directory beyond the scope of your work do not have their own READMEs; otherwise don't use this
+```
+
 
 ## README EXAMPLES
 
