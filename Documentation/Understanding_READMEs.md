@@ -35,7 +35,7 @@ The acceptable README file formats are: <br/>
 A README can use any number of these keywords, but MUST always have Path and ThisDir keywords with the appropriate information<br/>
 The README keywords are:
 ```
-    DirPath: [Directory] Provides a relative path to the directory that contains the README 		<e.g. (for this file) DirPath: OpenADS/Documentation/>
+    DirPath: [Directory:] Provides a relative path to the directory that contains the README 		<e.g. (for this file) DirPath: OpenADS/Documentation:>
 
     Project: [Project Name] at [Project Links] 			<e.g. (for this file) Project: OpenADS at https://github.com/Josh-Birb/OpenADS.git> <If the README is associated with a certain project, it should be named and linked here (especially its GitHub profile/repo if available); see examples of this in 'README EXAMPLES'>
 
@@ -53,7 +53,7 @@ The README keywords are:
 
     [Index]InfoLink: [Link OR Path] Provides a link or path to documentation for further reading to understand the ThisDir purpose
 
-    [Index]Acknowledgement: Provides appropriate acknowledgement to another person, group, or organisation if they have assisted in the creation of, or their work has been used in, DirPath [Link to original work if available]
+    [Index]Acknowledgements: Provides appropriate acknowledgement to another person, group, or organisation if they have assisted in the creation of, or their work has been used in, DirPath [Link to original work if available]
 
     [Index]Status: [Sub-Keyword]: Provides information describing the completeness of the directory. Sub-Keywords are:
 	
@@ -90,7 +90,7 @@ REQUIRED KEYWORDS:
 
 CONDITIONALLY/PARTIALLY REQUIRED KEYWORDS:
       1. Author: the Git username and contact info of the publishing author must be included; aside from this, all authors must be given individual control over what of their personal information, if any, they'd like to put in this field.
-      2. Acknowledgement: must be included with appropriate information whenever a person, group, or organisation has had their work used in, or has assisted in, any part of the creation of the directory, but not to the extent that would make them an author. Unless that person, group, or organisation has asked not to be listed here.
+      2. Acknowledgements: must be included with appropriate information whenever a person, group, or organisation has had their work used in, or has assisted in, any part of the creation of the directory, but not to the extent that would make them an author. Unless that person, group, or organisation has asked not to be listed here.
       3. Status: this will likely be made required in the future; it's best practice to include this field.
       4. Scope: this field is required only if DirPath has contents outside the scope of your work (i.e. contents that you didn't create) AND the contents one directory beyond the scope of your work do not have their own READMEs; otherwise don't use this
 ```
@@ -104,7 +104,7 @@ A keyword can be used multiple times in a single README (e.g. to indicate that t
 Multiple uses are differentiated with an index in square brackets before the keyword. (e.g. [Firstly]ThisDir: Contains...) <br/>
 Other keywords relating to a specific ThisDir purpose will use the same Index in square brackets (e.g. '[1]Examples:' relates to '[1]ThisDir:'). See an example below <br/>
 ```
-        DirPath: Repository/MainFolder/Rabbit_Workspace                               <Indicates that ThisDir refers to the folder Rabbit_Workspace, in MainFolder, in the Repository>
+        DirPath: Repository/MainFolder/Rabbit_Workspace:                              <Indicates that ThisDir refers to the folder Rabbit_Workspace, in MainFolder, in the Repository>
 		
 		Project: RabbitCore at ProjectRabbitCore.com and GitHub.com/ProjectRabbitCore <Indicates that this directory is a part of a project called RabbitCore, which can be accessed at ProjectRabbitCore.com and GitHub.com/ProjectRabbitCore>
 		Author: RabidRabbit (Peter Rabbit) at pete2r@rabbitcore.com					  <Indicates that one of the authors has the git username RabidRabbit, the real name Peter Rabbit, and the contact email pete2r@rabbitcore.com>
@@ -141,7 +141,7 @@ Other keywords relating to a specific ThisDir purpose will use the same Index in
 Imagine that a directory (to the folder 'Rabbit_Script') has two scripts (or apps), one for buying a carrot (buy_a_carrot), and one to install the script that buys the carrot <br/>
 If the main purpose of the directory is to buy carrots, its README might begin like this <br/>
 ```
-        DirPath: Repository/MainFolder/Rabbit_Script                                                                        <Indicates: the location of ThisDir as the folder Rabbit_Script>
+        DirPath: Repository/MainFolder/Rabbit_Script:                                                                       <Indicates: the location of ThisDir as the folder Rabbit_Script>
 		Project: RabbitCore at ProjectRabbitCore.com and GitHub.com/ProjectRabbitCore										<Indicates: this directory is a part of a project called RabbitCore, which can be accessed at ProjectRabbitCore.com and GitHub.com/ProjectRabbitCore>
 		Author: RabidRabbit (Peter Rabbit) at pete2r@rabbitcore.com, (Hop Hopkins) at +34 072224870							<Indicates: one author has git username RabidRabbit, real name Peter Rabbit, contact pete2r@rabbitcore.com AND another author has no git account, and real name Hop Hopkins, and phone no. +34 -72224870>
 
@@ -156,7 +156,7 @@ If the main purpose of the directory is to buy carrots, its README might begin l
 ### Scope:
 Below is an example of how 'Scope:' and its Sub-Keywords and flags are used <br/>
 ```
-    DirPath: Repository/MainFolder/InScope                                                           <Indicates that ThisDir and Scope refer to the folder InScope, in MainFolder, in the Repository>
+    DirPath: Repository/MainFolder/InScope:                                                           <Indicates that ThisDir and Scope refer to the folder InScope, in MainFolder, in the Repository>
 
     ThisDir: Contains folders for other applications and dependencies                                <which are used by OpenADS, but are not created by the OpenADS project, and are therefore out of scope>
     InfoLink: Information about these applications and dependencies can be accessed at app&dep.com                                              <Example InfoLink via URL>
