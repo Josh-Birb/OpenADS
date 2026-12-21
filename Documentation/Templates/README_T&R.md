@@ -1,5 +1,8 @@
-# README MARKDOWN TEMPLATES
-Templates for README.md files; see the "code" tab to copy Markdown templates
+# README MARKDOWN TEMPLATES & QUICK REFERENCES
+Templates for README.md files; see the "code" tab to copy Markdown templates. <br/><br/>
+
+Scroll down for the following Quick References:<br/> 
+README Exceptions ("Do I need a README?"), Keywords ("What are the Keywords?"), and Required Keywords ("Which Keywords are required?")
 
 ## BLANK TEMPLATE
 
