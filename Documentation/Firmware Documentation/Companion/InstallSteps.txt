@@ -1,0 +1,29 @@
+The steps that were taken to create the Companion firmware package:
+
+  Installing:
+  1. Manually created directories, including a ros2jazzy_ws folder and its src child folder in the companion specific directories
+  2. <Start following PX4 ROS 2 User Guide: https://docs.px4.io/main/en/ros2/user_guide#jazzy> (NOTE: ROS2 AND PX4 WERE ALREADY INSTALLED)
+  3. Source ros2 workspace from main installation (for colcon build in next step) by: {cd [ros2jazzy_ws] && source opt/ros/jazzy/setup.bash}
+  4. Clone px4_msgs into src by: {cd [src] && git clone https://github.com/PX4/px4_msgs.git}
+  5. Build px4_msgs package in ros2jazzy_ws src by: {cd [ros2jazzy_ws] && colcon build} (NOTE: COMMIT & PUSHED TO GITHUB HERE WITH ~19500 CHANGES JUST FROM IMPORT AND BUILD)
+  6. Test px4_msgs and ros2jazzy_ws build by: {ros2 interface show px4_msgs/msg/SensorCombined} (The correct output should start with a few comments and then have uints)
+  7. Install micro-XRCE-DDS agent into ros2jazzy_ws/src by: {cd src && git clone -b v2.4.3 https://github.com/eProsima/Micro-XRCE-DDS-Agent.git} (NOTE: GITCOMMIT HERE 213 CHANGES)
+  8. Build micro-XRCE-DDS agent in ros2jazzy_ws by: {cd [ros2jazzy_ws] && source install/setup.bash && colcon build} (NOTE: GITCOMMIT & PUSH HERE WITH ~2200 CHANGES)
+
+  Note: If there are issues with px4_msgs try using the translation node provided by PX4 (see link above)
+
+
+
+  Install Test:
+  9. Start micro-XRCE-DDS agent in ros2jazzy_ws by: {cd [ros2jazzy_ws] && source install/setup.bash && MicroXRCEAgent -p 8888} (Note: should show init|running|port:8888; and maybe another line or 2)
+  10. In a new terminal, open PX4-Autopilot folder by: {cd [PX4-Autopilot]}
+  11. Ensure micro-XRCE-DDS client is enabled in PX4 by: {make px4_sitl_default boardconfig}, navigating to modules on the CLI application, then finding XRCE-DDS client and making sure it's enabled (*)
+  12: Start PX4 simulation by: {make px4_sitl gz_x500}
+  13. As soon as the PX4_sitl begins: the terminal running PX4_sitl should show: "Info [exrce_dds_client] synchronised with time offset..." followed by many "successfully created ... data writer, topic id: ..." 
+  14. As soon as the PX4_sitl begins: the terminal running the micro-XRCE-DDS agent should show: "[...]info|...cpp|create_client/...|client_key: 0x..., session_id/adddress/..."
+
+  15. Congratulations! The custom module ros2jazzy workspace is working and talking to PX4 via micro-XRCE-DDS (and the translation node if you required it)
+
+  Example Test:
+  <For Later>
+  
