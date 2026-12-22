@@ -1,0 +1,14 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "px4_msgs__rs",
+		"source" : "/home/josh/Projects/OpenADS/GitRepos/OpenADS/OpenADS_Firmware/Applications/OpenADS_Companion_Firmware_Package/ROS2_Modules/CompanionModule_ros2jazzy_ws/build/px4_msgs/px4_msgs__rs"
+	}
+}
