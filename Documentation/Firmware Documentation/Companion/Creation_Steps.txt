@@ -1,4 +1,21 @@
-The steps that were taken to create the Companion firmware package:
+The steps that were taken to create the Companion firmware package (On (WSL) Ubuntu 24.04):
+
+First install ROS2 (copy-paste below):
+    sudo apt update && sudo apt install locales
+    sudo locale-gen en_US en_US.UTF-8
+    sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
+    export LANG=en_US.UTF-8
+    sudo apt install software-properties-common
+    sudo add-apt-repository universe
+    sudo apt update && sudo apt install curl -y
+    export ROS_APT_SOURCE_VERSION=$(curl -s https://api.github.com/repos/ros-infrastructure/ros-apt-source/releases/latest | grep -F "tag_name" | awk -F'"' '{print $4}')
+    curl -L -o /tmp/ros2-apt-source.deb "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-apt-source_${ROS_APT_SOURCE_VERSION}.$(. /etc/os-release && echo ${UBUNTU_CODENAME:-${VERSION_CODENAME}})_all.deb"
+    sudo dpkg -i /tmp/ros2-apt-source.deb
+    sudo apt update && sudo apt upgrade -y
+    sudo apt install ros-jazzy-desktop
+    sudo apt install ros-dev-tools
+    source /opt/ros/jazzy/setup.bash && echo "source /opt/ros/jazzy/setup.bash" >> .bashrc
+
 
   Installing:
   1. Manually created directories, including a ros2jazzy_ws folder and its src child folder in the companion specific directories
@@ -15,7 +32,7 @@ The steps that were taken to create the Companion firmware package:
 
 
   Install Test:
-  9. Start micro-XRCE-DDS agent in ros2jazzy_ws by: {cd [ros2jazzy_ws] && source install/setup.bash && MicroXRCEAgent -p 8888} (Note: should show init|running|port:8888; and maybe another line or 2)
+  9. Start micro-XRCE-DDS agent in ros2jazzy_ws by: {cd [ros2jazzy_ws] && source install/setup.bash && MicroXRCEAgent udp4 -p 8888} (Note: should show init|running|port:8888; and maybe another line or 2)
   10. In a new terminal, open PX4-Autopilot folder by: {cd [PX4-Autopilot]}
   11. Ensure micro-XRCE-DDS client is enabled in PX4 by: {make px4_sitl_default boardconfig}, navigating to modules on the CLI application, then finding XRCE-DDS client and making sure it's enabled (*)
   12: Start PX4 simulation by: {make px4_sitl gz_x500}
@@ -26,4 +43,43 @@ The steps that were taken to create the Companion firmware package:
 
   Example Test:
   <For Later>
-  
+
+
+  ----------FOR REINSTALL--------
+  Installing:
+  1. Manually created directories, including a ros2jazzy_ws folder and its src child folder in the companion specific directories
+  2. <Followed the documentation above>
+  3. Source ros2 workspace from main installation (for colcon build in next steps) by: {cd [ros2jazzy_ws] && source opt/ros/jazzy/setup.bash}
+  4. Clone px4_msgs into src by: {cd [src] && git clone https://github.com/PX4/px4_msgs.git}
+  5. Manually copied to a new px4_msgs (with no changes) file in vscode so that it would be recognised for git (COMMITTED AND PUSHED 301 CHANGES)
+  6. Install micro-XRCE-DDS agent into ros2jazzy_ws/src by: {cd [r2j/src] && git clone -b v2.4.3 https://github.com/eProsima/Micro-XRCE-DDS-Agent.git} (NOTE: GITCOMMIT & PUSH HERE 213 CHANGES)
+   7. Build both installs in ros2jazzy_ws by: {cd [ros2jazzy_ws] && colcon build} (NOTE: GITCOMMIT & PUSH HERE WITH ~31500 CHANGES OVER 3 SEPARATE COMMITS)
+  8. Test px4_msgs and ros2jazzy_ws build by: {ros2 interface show px4_msgs/msg/SensorCombined} (The correct output should start with a few comments and then have uints) [worked]
+
+  9. Test micro-XRCE-DDS agent in ros2jazzy_ws by the steps above in "Install Test:"
+
+  9. test that the src installs were preserved during build (I copied the srcs (post build) into a dedicated src module: CompanionModuleSrc_r2j_ws): open new terminal, new directory, git clone this repo, (worked after experimemtation)
+
+
+---------CompanionModuleSrc_ros2jazzy_ws Install Package-----------------
+1. Install dependency packages from OpenADS Repo (Also make sure ROS2 is installed, see first section of this file):
+{ 
+git clone --sparse -b Firmware-Sandbox-Branch https://github.com/Josh-Birb/OpenADS.git && cd OpenADS && git sparse-checkout set OpenADS_Firmware/Applications/OpenADS_Companion_Firmware_Package/ROS2_Modules/CompanionModuleSrc_ros2jazzy_ws 
+}
+
+2. Source ros2: { source /opt/ros/jazzy/setup.bash }
+
+3. Move to Install/Build workspace: 
+{ 
+cd OpenADS_Firmware/Applications/OpenADS_Companion_Firmware_Package/ROS2_Modules/CompanionModuleSrc_ros2jazzy_ws 
+}
+
+4. Build dependency packages: { colcon build }
+
+5. Test with steps from [Install Test:]
+
+All-In-One command for quick setup (in lieu of bash.sh which will be introduced soon):
+{
+git clone --sparse -b Firmware-Sandbox-Branch https://github.com/Josh-Birb/OpenADS.git && cd OpenADS && git sparse-checkout set OpenADS_Firmware/Applications/OpenADS_Companion_Firmware_Package/ROS2_Modules/CompanionModuleSrc_ros2jazzy_ws && source /opt/ros/jazzy/setup.bash && cd OpenADS_Firmware/Applications/OpenADS_Companion_Firmware_Package/ROS2_Modules/CompanionModuleSrc_ros2jazzy_ws && colcon build
+}
+
