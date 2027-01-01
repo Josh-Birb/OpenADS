@@ -1,0 +1,1 @@
+int testSensor(int testInput); //Returns argument
